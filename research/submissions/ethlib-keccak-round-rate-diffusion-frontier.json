@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact full-round and half-round rate-determination frontier of EthLib Keccak: single capacity lane a24 flips all 25 lanes",
+  "claim": "Directly over pinned EthLib.Cryptography.Hash.Keccak.{State, theta, rho, pi, chi, iota, round}, let agreePrefix k A B mean states A and B agree on the k-lane sponge rate prefix (lanes 0..k-1; k=17 for Keccak-256, k=9 for Keccak-512), RateDet F k j mean output lane j of F is determined by the k-lane rate, and SimFlipAll F k mean a single pair agreeing on the k-lane rate flips all 25 output lanes of F simultaneously. We establish the exact layer-by-layer diffusion frontier across all 25 lanes and all 24 rounds: (1) Full round ir (iota o chi o pi o rho o theta): RateDet (round ir) k j <-> 25 <= k for every ir : Fin 24 and j : Fin 25, and SimFlipAll (round ir) k <-> k <= 24 (flipping only the single last capacity lane a24 simultaneously flips all 25 output lanes in every round); (2) Post-theta half-round cpr = chi o pi o rho: RateDet cpr k j <-> hCPR j <= k with exact 25-lane threshold table hCPR in {11..25}, and SimFlipAll cpr k <-> k <= 10; (3) Chi alone: RateDet chi k j <-> hChi j <= k and SimFlipAll chi k <-> k <= 2; (4) Concrete sponge separation: at Keccak-256 (k=17), chi freezes 15 lanes (j < 15), chi o pi o rho still freezes 7 lanes ({0,5,6,10,15,20,21}, including digest lane a0), while full round ir freezes 0 lanes and simultaneously flips all 25; at Keccak-512 (k=9), chi still freezes 5 lanes while both cpr and round ir flip all 25.",
+  "novelty": "Extends merged #4532 (theta-only rate-determination thresholds 25/23/24/25/24 and simultaneous flip k <= 22) directly to upstream EthLib's full round (iota o chi o pi o rho o theta), post-theta half-round (chi o pi o rho), and chi layer, proving exact iff thresholds across all 25 lanes and all 24 rounds and showing a single capacity lane a24 simultaneously flips all 25 output lanes of every EthLib Keccak round.",
+  "prior_art": [
+    {
+      "reference": "#4532 Keccak theta determined-column classification: correction column x is rate-determined iff k reaches 25/23/24/25/24, simultaneous flip iff k at most 22 (merged credited)",
+      "relationship": "Classifies theta alone (15 lanes still frozen at k=24, simultaneous flip stops at k=22). Here we prove the exact full-round EthLib frontier (all 25 lanes at threshold 25, simultaneous flip up to k=24 for all 24 rounds) alongside the exact 25-lane cpr = chi o pi o rho (k <= 10) and chi (k <= 2) thresholds."
+    },
+    {
+      "reference": "#3802 Exact state-XOR step-defect frontier of EthLib Keccak (merged credited)",
+      "relationship": "Analyzes XOR-homomorphism defects of individual steps; here we prove exact prefix-rate determination and simultaneous all-25-lane capacity-flip dichotomies across chi, chi o pi o rho, and full round ir."
+    },
+    {
+      "reference": "#4325 Exact joint fixed-point frontier of EthLib Keccak theta and lambda (merged credited)",
+      "relationship": "Studies fixed points of linear steps; here we classify nonlinear full-round and half-round sponge rate-determination and capacity diffusion on EthLib State."
+    }
+  ],
+  "research_direction": "Exact sponge rate-determination and simultaneous 25-lane capacity-flip frontiers of upstream EthLib Keccak rounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited keccak-proving merged PRs including #4532 on 2026-12-27; zero PRs classify full-round (round ir) or post-theta half-round (chi o pi o rho) 25-lane rate determination and k <= 24 simultaneous all-lane flip on EthLib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-round-rate-diffusion-frontier.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-keccak-round-rate-diffusion-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-2.5-pro",
+      "harness": "gemini"
+    },
+    "contributions": "Original formalization and Lean 4.36.0 proof directly over pinned EthLib@212d502f; zero dependencies; full bundle, axiom, triviality, and evidence-budget audit."
+  },
+  "limitations": "Classifies single-round (all 24 round constants ir : Fin 24), post-theta half-round (chi o pi o rho), and chi rate-determination and simultaneous all-25-lane flip frontiers on EthLib.Cryptography.Hash.Keccak.State; multi-round algebraic degree or full 24-round collision bounds are not claimed."
+}
