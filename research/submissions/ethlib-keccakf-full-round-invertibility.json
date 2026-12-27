@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact 24-round EthLib Keccak-f[1600] bijectivity, Frobenius theta inverse, single-pass degree-3 chi inverse, and 12+12 Meet-in-the-Middle equivalence",
+  "claim": "Directly over the pinned EthLib.Cryptography.Hash.Keccak definitions (EthLib@212d502f) with zero local definitions in the canonical theorem statement (self_defs = 0, canonical pp.all = 4,430 B), KeccakFullRoundInvertibility.result proves that: (1) theta is both injective and surjective via the exact Frobenius factorization M^191 = M^128 ∘ M^32 ∘ M^16 ∘ M^8 ∘ M^4 ∘ M^2 ∘ M^1 of the 5x64-bit column-parity operator (exact order 192); (2) rho and pi are injective; (3) chi is both injective and surjective via its explicit single-pass degree-3 algebraic inverse; (4) every round ir : Fin ROUNDS is a bijection on State; (5) the full 24-round permutation keccakF (including EthLib's 8-round unrolled roundsFrom) is a bijection on State (injective and surjective); and (6) there exist injective 12-round forward and backward maps fwd12, bwd12 : State -> State such that for all A, B : State, keccakF A = B iff fwd12 A = bwd12 B.",
+  "novelty": "Unlike single-round linear/differential lane-count lemmas, this establishes end-to-end bijectivity and an exact 12+12 Meet-in-the-Middle equivalence directly on the pinned 24-round EthLib.Cryptography.Hash.Keccak.keccakF function (handling EthLib's 8-round unrolled roundsFrom loop) using an algebraic Frobenius proof of theta^(-1) with zero 64-bit magic-constant tables and a zero-self-definition canonical statement.",
+  "prior_art": [
+    {
+      "reference": "FIPS 202 §3.2–3.4 / Daemen, Peeters, Van Assche Keccak reference",
+      "relationship": "Defines Keccak-f[1600] sub-steps theta, rho, pi, chi, iota; here we formally prove injectivity, surjectivity, Frobenius theta^-1, single-pass degree-3 chi^-1, and 12+12 MitM equivalence directly on pinned EthLib.Cryptography.Hash.Keccak."
+    },
+    {
+      "reference": "MuncleUscles/EthLib@212d502f4cdecf59985e427a7c31e5a623be5416",
+      "relationship": "Provides the exact pinned Lean 4 definitions of State, theta, rho, pi, chi, iota, round, and 24-round unrolled keccakF anchored by KeccakFullRoundInvertibility.result."
+    }
+  ],
+  "research_direction": "Reusable 24-round EthLib Keccak-f[1600] invertibility and 12+12 MitM basis for ZK soundness and permutation-security proofs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited keccak-proving merged and open PRs on 2026-12-27; full 24-round EthLib.keccakF bijectivity with Frobenius theta inverse and 12+12 MitM equivalence is not in research trunk."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccakf-full-round-invertibility.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-keccakf-full-round-invertibility.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-2.5-pro",
+      "harness": "gemini"
+    },
+    "contributions": "Original formalization and Lean 4.36.0 proof directly over pinned EthLib@212d502f; zero dependencies; full bundle-wrapper, axiom, triviality, and evidence-budget audit."
+  },
+  "limitations": "Applies to the unpadded 24-round permutation EthLib.Cryptography.Hash.Keccak.keccakF on State (1,600 bits); does not formalize sponge collision resistance, indifferentiability, or truncated-output preimage bounds."
+}
