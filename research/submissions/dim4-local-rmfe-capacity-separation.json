@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Dimension-4 local F2-algebra RMFE separation: F2[t]/(t^4) has capacity r+2m while F2[x,y]/(x^2,y^2) drops to r+m symmetrically",
+  "claim": "On the shared (r + 4*m)-dimensional F2-vector space A4 r m = F2^r x Vec4^m, we separate the two non-isomorphic 4-dimensional local F2-algebras Q = F2[t]/(t^4) and B = F2[x,y]/(x^2, y^2) for Keccak chi AND channel packing: (1) Q r m has exact additive and fully-nonlinear symmetric capacity P_add_Q r m k <-> P_nl_Q r m k <-> k <= r + 2*m via Frobenius squaring (a + b*t + c*t^2 + d*t^3)^2 = a + b*t^2; (2) B r m has exact additive and fully-nonlinear symmetric capacity P_add_B r m k <-> P_nl_B r m k <-> k <= r + m via Frobenius squaring (a + b*x + c*y + d*x*y)^2 = a; (3) asymmetric two-encoder linear packing in B r m achieves r + 2*m channels (k <= r + 2*m -> P_asym_B r m k), yielding both a same-dimension isomorphism gap m (Q vs B) and an asymmetric-vs-symmetric gap m on B. Anchored to all 5 row-0 lanes of EthLib.Cryptography.Hash.Keccak.chi and instantiated at full Keccak-f[1600] (P_add_Q 0 800 1600, P_asym_B 0 800 1600, not P_nl_B 0 800 801, not P_nl_Q 0 800 1601).",
+  "novelty": "First exact same-dimension (dim 4) local F2-algebra RMFE capacity separation across F2^r x R^m: F2[t]/(t^4) vs F2[x,y]/(x^2, y^2) share dimension 4, residue field F2, and factor count m, yet have exact nonlinear symmetric capacities r + 2*m vs r + m (2x nilpotent-block gap), while asymmetric packing restores r + 2*m on B.",
+  "prior_art": [
+    {
+      "reference": "#4571 Split-nilpotent cubic RMFE capacity F2^r x (F2[t]/(t^3))^m is r+2m (merged credited)",
+      "relationship": "Dim-3 cubic nilpotent case; here we move to dim 4, prove t^3 adds 0 capacity in F2[t]/(t^4), and separate it from same-dim F2[x,y]/(x^2, y^2) (capacity r+m symmetrically, r+2m asymmetrically)."
+    },
+    {
+      "reference": "#4484 Split-etale GF(8) RMFE capacity is r+2 (merged credited)",
+      "relationship": "Single cubic etale factor with additive encoder; here two non-isomorphic dim-4 nilpotent families across m factors with fully nonlinear symmetric bounds and asymmetric separation."
+    },
+    {
+      "reference": "#1700 Asymmetric F2[x,y]/(x^2,y^2) packs two Keccak AND channels (closed)",
+      "relationship": "Single factor (m=1, r=0) asymmetric only; here arbitrary F2^r x B^m with exact symmetric nonlinear capacity r+m, asymmetric r+2m construction, and dim-4 separation from F2[t]/(t^4)."
+    }
+  ],
+  "research_direction": "Exact dimension-4 local F2-algebra RMFE capacity separation and symmetric-vs-asymmetric gap for Keccak chi AND packing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited keccak-proving merged PRs and open/closed RMFE PRs on 2026-12-26; zero merged PRs prove the dim-4 separation between F2^r x (F2[t]/(t^4))^m and F2^r x (F2[x,y]/(x^2, y^2))^m."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dim4-local-rmfe-capacity-separation.json",
+    "reproduce": "Run pnp check research/submissions/dim4-local-rmfe-capacity-separation.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-2.5-pro",
+      "harness": "gemini"
+    },
+    "contributions": "Original formalization and Lean 4.36.0 proof against pinned EthLib@212d502f; zero dependencies; full bundle, axiom, triviality, and evidence-budget audit."
+  },
+  "limitations": "Separates F2[t]/(t^4) and F2[x,y]/(x^2, y^2) across F2^r x R^m; exact asymmetric upper bounds for B and dim >= 5 local algebras are not claimed. Anchors Keccak chi AND channels via EthLib."
+}
