@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact full-round lane-pair bilinear coupling frontier of EthLib Keccak: {2,4,7,15} column-distance law and uniform 238-pair output fan-in",
+  "claim": "Directly over pinned EthLib.Cryptography.Hash.Keccak.{State, theta, rho, pi, chi, iota, round, ROUNDS}, let d2 F A D1 D2 = F(A) ^ F(A^D1) ^ F(A^D2) ^ F(A^D1^D2) be the exact second-order discrete derivative (quadratic cross-term operator) and Couples F u v w mean there exist a base state A and lane deltas v1, v2 : UInt64 such that output lane w of d2 F A (laneMask u v1) (laneMask v v2) is nonzero. We prove the complete full-round bilinear wiring structure across all 24 rounds, all 625 ordered input-lane pairs (u, v), and all 25 output lanes w: (1) Exact universal polarization: d2 (round ir) A D1 D2 = chiBilin (lam D1) (lam D2) for all ir : Fin 24 and all states A, D1, D2, proving independence from both base state A and round constant ir; (2) Zero algebraic cancellation across all 15,625 triples: Couples (round ir) u v w <-> pairHit u v w = true, where every nonzero coupling is witnessed constructively by explicit all-ones and single-bit lane deltas 0xFFFFFFFFFFFFFFFF and 1; (3) Universal full-mesh quadratic coupling: every pair (u, v) of input lanes couples into at least one output lane (0 decoupled pairs out of 625); (4) Exact self-quadratic coupling separation: every input lane u self-couples into exactly 2 explicit output lanes in round ir, whereas both chi alone and chi o pi o rho have identically zero self-coupling across all 625 (u, w) pairs; (5) Exact {2, 4, 7, 15} column-distance cardinality law: for every (u, v) and ir, the exact list of coupled output lanes has length 2 if u = v, 4 if u != v in the same column, 7 if columns are at distance 2, and 15 if columns are adjacent; (6) Exact uniform output-lane bilinear fan-in: every output lane w : Fin 25 receives nonzero quadratic cross-terms from exactly 238 ordered input-lane pairs (2 self-pairs and 118 distinct unordered pairs; 5,950 coupled triples total).",
+  "novelty": "First exact full-round lane-pair bilinear coupling and cross-term fan-in classification directly over pinned EthLib.Cryptography.Hash.Keccak.round across all 24 rounds, 625 lane pairs, and 25 output lanes. Proves that theta+rho+pi+chi exhibits zero algebraic cancellation across all 15,625 triples, forces full-mesh 625/625 quadratic coupling with exact {2,4,7,15} column-distance multiplicities, and yields an exactly uniform 238-pair quadratic fan-in per output lane, governing full-round R1CS/GKR quadratic cross-term sparsity and bilinear witness batching.",
+  "prior_art": [
+    {
+      "reference": "#3802 Exact state-XOR step-defect frontier of EthLib Keccak (merged credited)",
+      "relationship": "Studies first-order XOR-homomorphism defects of individual steps; here we prove the full-round second-order bilinear polarization operator d2 (round ir), zero cancellation across all 15,625 lane triples, and the exact {2,4,7,15} and uniform 238-pair fan-in laws."
+    },
+    {
+      "reference": "#4715 Keccak paired chi-lambda wiring: exact coordinate-separable rank 90 on every two output-y strips (merged credited)",
+      "relationship": "Determines tensor rank of two-strip paired chi-lambda wiring; here we classify the exact full-round 25x25x25 lane-pair second-order derivative support, self-coupling separation against chi and chi o pi o rho, and uniform 238-pair output fan-in on EthLib.round."
+    }
+  ],
+  "research_direction": "Exact full-round bilinear cross-term sparsity, lane-pair coupling multiplicities, and uniform quadratic fan-in of EthLib Keccak-f[1600]",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited keccak-proving merged and open PRs on 2026-12-27; zero PRs prove the full-round EthLib.round second-order lane-pair coupling support, {2,4,7,15} column-distance law, or uniform 238-pair output fan-in."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-round-bilinear-coupling-frontier.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-keccak-round-bilinear-coupling-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-2.5-pro",
+      "harness": "gemini"
+    },
+    "contributions": "Original formalization and Lean 4.36.0 proof directly over pinned EthLib@212d502f; zero dependencies; full bundle-wrapper, axiom, triviality, and evidence-budget audit."
+  },
+  "limitations": "Classifies exact single-round second-order discrete derivatives and lane-pair bilinear coupling across all 24 rounds of EthLib.Cryptography.Hash.Keccak.round; multi-round higher-order derivatives (degree >= 3) and full 24-round multiplicative circuit lower bounds are not claimed."
+}
